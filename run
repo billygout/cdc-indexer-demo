@@ -1,0 +1,17 @@
+#!/bin/bash
+set -e
+
+if [ $# -lt 1 ]; then
+  echo "Usage: ./run <script> [args...]"
+  echo ""
+  echo "Available scripts:"
+  for f in scripts/*.sh; do
+    echo "  $(basename "$f" .sh)"
+  done
+  exit 1
+fi
+
+SCRIPT="$1"
+shift
+
+exec docker compose run --rm -q tools /scripts/"${SCRIPT}".sh "$@"
